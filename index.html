@@ -704,5 +704,19 @@ initEngine().then((engine) => {
 }).catch((e) => { $('status').textContent = '지도를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'; console.error(e); });
 window.__listmap = { get S() { return S; }, parseInput, cleanAddr, get engine() { return E && E.name; } };
 </script>
+<!-- 12/17 방문 집계(hits.sh — 가입·쿠키 없음). github.io 에서 열릴 때만 셈: 열기 / '지도에 찍기' / '인쇄' (한 번 열 때 버튼마다 1번)
+     숫자 보기(세지 않음): https://hits.sh/api/urns/gdw0217-lang.github.io/list-map  · /run · /print -->
+<script>
+(function () {
+  if (!/github\.io$/.test(location.hostname)) return;
+  var base = 'https://hits.sh/gdw0217-lang.github.io/list-map', done = {};
+  function hit(k) { try { new Image().src = base + (k ? '/' + k : '') + '.svg?t=' + Date.now(); } catch (e) {} }
+  hit('');
+  [['go', 'run'], ['doPrint', 'print']].forEach(function (x) {
+    var el = document.getElementById(x[0]);
+    if (el) el.addEventListener('click', function () { if (!done[x[1]]) { done[x[1]] = 1; hit(x[1]); } });
+  });
+})();
+</script>
 </body>
 </html>
